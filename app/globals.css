@@ -1,0 +1,217 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --aura: #00fff6;
+  --aiden: #ff00bb;
+  --phi: #00ff00;
+  --lambda: #00aaff;
+  --gamma: #ff4444;
+  --xi: #ffff00;
+  --terminal-bg: #0a0a0a;
+  --terminal-fg: #00ff00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--terminal-bg);
+  color: var(--terminal-fg);
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Terminal styling */
+.terminal-screen {
+  background: linear-gradient(
+    180deg,
+    rgba(0, 20, 0, 0.95) 0%,
+    rgba(0, 10, 0, 1) 100%
+  );
+  position: relative;
+  overflow: hidden;
+}
+
+.terminal-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+.terminal-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  );
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* Glowing text effects */
+.glow-green {
+  text-shadow: 0 0 5px #00ff00, 0 0 10px #00ff00, 0 0 15px #00ff00;
+}
+
+.glow-cyan {
+  text-shadow: 0 0 5px #00fff6, 0 0 10px #00fff6, 0 0 15px #00fff6;
+}
+
+.glow-magenta {
+  text-shadow: 0 0 5px #ff00bb, 0 0 10px #ff00bb, 0 0 15px #ff00bb;
+}
+
+/* Matrix rain animation */
+.rain-drop {
+  position: absolute;
+  color: #00ff00;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  animation: fall linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+/* Cursor blink */
+.cursor-blink {
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Typing animation */
+.typing {
+  overflow: hidden;
+  white-space: nowrap;
+  animation: typing 3s steps(40, end);
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* DNA Helix animation */
+.dna-strand {
+  animation: helix-rotate 4s linear infinite;
+}
+
+@keyframes helix-rotate {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(360deg);
+  }
+}
+
+/* Pulse effect for metrics */
+.metric-pulse {
+  animation: metric-pulse 2s ease-in-out infinite;
+}
+
+@keyframes metric-pulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Scene transitions */
+.scene-fade-in {
+  animation: scene-fade-in 1s ease-out forwards;
+}
+
+@keyframes scene-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scene-fade-out {
+  animation: scene-fade-out 0.5s ease-in forwards;
+}
+
+@keyframes scene-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #00ff00;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00aa00;
+}
